@@ -1,1 +1,3 @@
-- api
+<details>
+<summary>api</summary>
+</details>
