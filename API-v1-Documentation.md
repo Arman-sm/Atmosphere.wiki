@@ -21,7 +21,8 @@ This form
 </form>
 ```
 Saves an audio on the server with a Title and a Singer.
-The response **isn't going to contain anything** unless the parameter **`returnAudioID`** be a truthy value, either way the response code is going to be **201**
+The response **isn't going to contain anything** unless the query **`returnAudioID`** be a truthy value, either way the response code is going to be **201**
+
 ### Errors
 | Response | Code | Reason |
 | :------: | :--: | :----: |
@@ -31,8 +32,9 @@ The response **isn't going to contain anything** unless the parameter **`returnA
 ## `GET` audio/{AudioID}
 In general, it returns information about the audio with the `AudioID` that you've entered.
 You can mainly use it in two ways.
-### 1. Send it with a `query` parameter for getting info about the audio.
-| Parameter name | Is required | Default | Details |
+
+### 1. Send it with a `query` query for getting info about the audio.
+| Query name | Is required | Default | Details |
 | :------------: | :---------: | :-----: | :-----: |
 | query | Yes |  | Possible options are `Title` `Singer` `Duration` `Format` |
 #### Examples
@@ -46,13 +48,28 @@ Of course, this is just an example and for getting info about an audio it has to
 | Response | Code | Reason |
 | :------: | :--: | :----: |
 | Invalid Query | 400 | The thing that you've queried is not valid |
-### 2. Send it without any parameters or with the `start` parameter for streaming the audio.
-#### Parameters
-| Parameter name | Is required | Default | Details |
-| :------------: | :---------: | :-----: | :-----: |
+### 2. Send it without any queries or with the `start` query for streaming the audio.
+#### Queries
+| Query name | Is required | Default | Details |
+| :--------: | :---------: | :-----: | :-----: |
 | start | No | 0 | This value is in seconds |
 #### Errors
 | Response | Code |
 | :------: | :--: |
 | Start is more than audio's length | 400 |
-## User
+
+## `PATCH` audio/{AudioID}
+Modifies an audio's metadata. It accepts `JSON`.
+### Examples
+```http
+PATCH http://localhost/api/v1/audio/REsiLienT
+```
+This is an example of the body of a valid request
+```json
+{
+    "Title":"New Title",
+    "Singer":"New Singer"
+}
+```
+
+# User
