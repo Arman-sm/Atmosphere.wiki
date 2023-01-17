@@ -84,6 +84,18 @@ This is an example of the body of a valid request
 | :------: | :--: |
 | Audio ID Not Specified | 400 |
 | Audio Format is Not Supported | 400 |
+# Audios
+## `GET` audios/
+Sends you back a list of audios that you own.
+### Examples
+This is an example of the response
+```json
+[
+    "ID",
+    "Another ID",
+    "Another ID"
+]
+```
 # Token
 This part is used to get a JWT from the server.
 
