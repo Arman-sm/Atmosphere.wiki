@@ -2,7 +2,9 @@
 **All paths are prefixed with `/api/v1/`**
 | subjects |
 | :------: |
-| [audio](#Audio) |
+| [Audio](#audio) |
+| [Token](#token) |
+| [User](#user) |
 
 # Audio
 ## `POST` audio/
@@ -112,7 +114,8 @@ The body of the request should look like this
 | User Not Found or Password is Incorrect | 400 |
 ## `POST` token/
 ## `POST` token/cookie
-# Register
+# User
+## `POST` user/ or user/cookie
 This part is used for user registration.
 For more information about tokens see [this part](#token).
 
@@ -135,6 +138,7 @@ The body of the request should look like this
 | :------: | :--: |
 | User Already Exists | 400 |
 | Not Enough Info | 400 |
-## `POST` register/
-## `POST` register/cookie
-# User
+
+## `GET` user/id
+This part sends you back your ID.
+Thought the ID can be read from the JWT itself but it's just another way.
