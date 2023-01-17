@@ -110,8 +110,8 @@ The body of the request should look like this
 | Response | Code |
 | :------: | :--: |
 | User Not Found or Password is Incorrect | 400 |
-## `GET` token/
-## `GET` token/cookie
+## `POST` token/
+## `POST` token/cookie
 # Register
 This part is used for user registration.
 For more information about tokens see [this part](#token).
@@ -135,8 +135,6 @@ The body of the request should look like this
 | :------: | :--: |
 | User Already Exists | 400 |
 | Not Enough Info | 400 |
-## `GET` register/
-## `GET` register/cookie
-
-
+## `POST` register/
+## `POST` register/cookie
 # User
