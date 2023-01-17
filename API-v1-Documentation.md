@@ -83,8 +83,16 @@ This is an example of the body of a valid request
 | Audio ID Not Specified | 400 |
 | Audio Format is Not Supported | 400 |
 # Token
-This part is used to get a JWT token from the server.
-You have to sent a user's username and password as JSON in request's body.
+This part is used to get a JWT from the server.
+
+For using it you either have to set it as a bearer authorization cookie or send it as an Authorization header.
+
+Note: If both are set then the Authorization header will be used.
+
+### What does it contain?
+The body of the JWT contains user's ID
+
+You have to send a user's username and password as JSON in request's body.
 
 Note: **Users' passwords are hashed** by **SHA1** and then stored on the database but passwords that are send for getting a token have to be in their base form though this might change soon.
 
@@ -104,6 +112,31 @@ The body of the request should look like this
 | User Not Found or Password is Incorrect | 400 |
 ## `GET` token/
 ## `GET` token/cookie
+# Register
+This part is used for user registration.
+For more information about tokens see [this part](#token).
+
+You have to send a user's username and password as JSON in request's body.
+
+Note: **Users' passwords are hashed** by **SHA1** and then stored on the database but passwords that are send for getting a token have to be in their base form though this might change soon.
+
+The difference between `register/` and `register/cookie` is that `register/` sends you back a token while `register/cookie` sets an authorization cookie for you.
+
+### Examples
+The body of the request should look like this
+```json
+{
+    "ID" : "username e.g. Arman",
+    "password" : "password e.g. 9iM_2.RuB3bErTT (This is not hashed)"
+}
+```
+### Errors
+| Response | Code |
+| :------: | :--: |
+| User Already Exists | 400 |
+| Not Enough Info | 400 |
+## `GET` register/
+## `GET` register/cookie
 
 
 # User
