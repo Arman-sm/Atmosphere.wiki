@@ -10,6 +10,12 @@ It only accepts multipart forms. The audio has to be accessible with the name `a
 It saves the audio sent to it.
 You can also include `Title`, `Singer`, and `Format` and it will save them in the database too.
 
+Supported formats are: 
+
+'mp3', 'mpeg', 'opus', 'ogg', 'oga', 'wav', 'aac', 'caf', 'm4a', 'mp4','weba', 'webm', 'dolby', 'flac'
+
+These are formats supported by howler.js, the player that the web interface uses.
+
 ### Examples
 This form 
 ```html
@@ -71,5 +77,33 @@ This is an example of the body of a valid request
     "Singer":"New Singer"
 }
 ```
+### Errors
+| Response | Code |
+| :------: | :--: |
+| Audio ID Not Specified | 400 |
+| Audio Format is Not Supported | 400 |
+# Token
+This part is used to get a JWT token from the server.
+You have to sent a user's username and password as JSON in request's body.
+
+Note: **Users' passwords are hashed** by **SHA1** and then stored on the database but passwords that are send for getting a token have to be in their base form though this might change soon.
+
+The difference between `token/` and `token/cookie` is that `token/` sends you back a token while `token/cookie` sets an authorization cookie for you.
+
+### Examples
+The body of the request should look like this
+```json
+{
+    "ID" : "username e.g. Arman",
+    "password" : "password e.g. 9iM_2.RuB3bErTT (This is not hashed)"
+}
+```
+### Errors
+| Response | Code |
+| :------: | :--: |
+| User Not Found or Password is Incorrect | 400 |
+## `GET` token/
+## `GET` token/cookie
+
 
 # User
